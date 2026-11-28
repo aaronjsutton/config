@@ -8,6 +8,9 @@
     enable = true;
     user = username;
     enableZshIntegration = true;
+    onActivation = {
+      cleanup = "zap";
+    };
     casks = [ "ghostty" ];
   };
 }
