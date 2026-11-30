@@ -8,7 +8,7 @@ machine := env('MACHINE_NAME', `hostname -s`)
 flavor  := if os() == "macos" { "darwin" } else if path_exists("/etc/NIXOS") == "true" { "os" } else { "home" }
 target  := if flavor == "home" { "-c " + machine } else { "-H " + machine }
 
-private  := `GIT_SSH_COMMAND='ssh -o BatchMode=yes' nix eval --impure -f stub/private/lock.nix private >/dev/null 2>&1 && echo true || echo false`
+private  := `GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh} -o BatchMode=yes" nix eval --impure -f stub/private/lock.nix private >/dev/null 2>&1 && echo true || echo false`
 override := if private == "true" { "" } else { "--override-input private path:./stub/private" }
 
 default: switch
