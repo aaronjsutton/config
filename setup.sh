@@ -22,6 +22,15 @@ CACHE_URL='https://nix-community.cachix.org'
 
 mkdir -p ~/.config/nix
 
+if ! grep -q '^trusted-users' /etc/nix/nix.conf 2>/dev/null; then
+  echo "trusted-users = root $USER" | sudo tee -a /etc/nix/nix.conf >/dev/null
+  if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet nix-daemon; then
+    sudo systemctl restart nix-daemon
+  else
+    sudo pkill nix-daemon || true
+  fi
+fi
+
 grep -q '^experimental-features' ~/.config/nix/nix.conf 2>/dev/null \
   || echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 
