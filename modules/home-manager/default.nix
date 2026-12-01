@@ -34,6 +34,7 @@
         gh
         jq
         just
+        ncurses
         nil
         ripgrep
         rsync
