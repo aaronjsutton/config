@@ -17,13 +17,26 @@ if ! command -v nix >/dev/null 2>&1; then
   load_nix
 fi
 
+CACHE_PUBLIC_KEY='nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs='
+CACHE_URL='https://nix-community.cachix.org'
+
 mkdir -p ~/.config/nix
+
 grep -q '^experimental-features' ~/.config/nix/nix.conf 2>/dev/null \
   || echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 
+grep -q '^extra-substituters' ~/.config/nix/nix.conf 2>/dev/null \
+  || echo "extra-substituters = $CACHE_URL" >> ~/.config/nix/nix.conf
+
+grep -q '^extra-trusted-public-keys' ~/.config/nix/nix.conf 2>/dev/null \
+  || echo "extra-trusted-public-keys = $CACHE_PUBLIC_KEY" >> ~/.config/nix/nix.conf
+
+GITHUB_PUBLIC_SSH_KEY='github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl'
+
 mkdir -p -m 700 ~/.ssh
-key='github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl'
-grep -qxF "$key" ~/.ssh/known_hosts 2>/dev/null || echo "$key" >> ~/.ssh/known_hosts
+
+grep -qxF "$GITHUB_PUBLIC_SSH_KEY" ~/.ssh/known_hosts 2>/dev/null \
+  || echo "$GITHUB_PUBLIC_SSH_KEY" >> ~/.ssh/known_hosts
 
 cd "$(dirname "$0")"
 nix run --inputs-from . nixpkgs-unstable#nh -- home switch . -c kaon
