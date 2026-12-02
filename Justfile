@@ -4,27 +4,26 @@ set no-exit-message := true
 nh  := require('nh')
 nix := require('nix')
 
-machine := env('MACHINE_NAME', `hostname -s`)
+machine := env('CONFIG_MACHINE_NAME', `hostname -s`)
 flavor  := if os() == "macos" { "darwin" } else if path_exists("/etc/NIXOS") == "true" { "os" } else { "home" }
 target  := if flavor == "home" { "-c " + machine } else { "-H " + machine }
 
-private  := `GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh} -o BatchMode=yes" nix eval --impure -f stub/private/lock.nix private >/dev/null 2>&1 && echo true || echo false`
-override := if private == "true" { "" } else { "--override-input private path:./stub/private" }
+flags := if env('CONFIG_PRIVATE_URL', "") != "" { "--override-input private " + env('CONFIG_PRIVATE_URL', "")} else { "" }
 
 default: switch
 
 build:
-  {{ nh }} {{ flavor }} build .# {{ target }} -- {{ override }}
+  {{ nh }} {{ flavor }} build .# {{ target }} -- {{ flags }}
 
 switch:
-  {{ nh }} {{ flavor }} switch .# {{ target }} -- {{ override }}
+  {{ nh }} {{ flavor }} switch .# {{ target }} -- {{ flags }}
 
 [linux]
 boot:
-  {{ nh }} os boot .# -H {{ machine }} -- {{ override }}
+  {{ nh }} os boot .# -H {{ machine }} -- {{ flags }}
 
 update:
-  {{ nix }} flake update {{ if private == "true" { "" } else { `nix eval --raw --impure -f stub/private/lock.nix public` } }}
+  {{ nix }} flake update
   {{ if os() == "macos" { just_executable() + " brew" } else { "" } }}
 
 [macos]
@@ -33,7 +32,7 @@ brew:
   brew upgrade --greedy
 
 check:
-  {{ nix }} flake check {{ override }}
+  {{ nix }} flake check {{ flags }}
 
 fmt:
   {{ nix }} fmt
