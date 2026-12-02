@@ -1,3 +1,3 @@
 {
-  homebrew.casks = [ "openscad@snapshot" ];
+  homebrew.casks = [ "steam" "openscad@snapshot" ];
 }
