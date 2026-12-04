@@ -9,19 +9,18 @@ vim.pack.add({
 })
 
 vim.pack.add({
-	{ 
-		src = "https://github.com/nvim-treesitter/nvim-treesitter", 
-		version = 'main' 
-	},
+ {
+  src = "https://github.com/nvim-treesitter/nvim-treesitter", 
+  version = 'main' 
+ },
 })
 
 vim.pack.add({
   { src = "https://github.com/ibhagwan/fzf-lua" },
 })
 
-vim.g.neobones = { italic_strings = false, transparent_background = true }
-
-vim.cmd('colorscheme neobones')
+vim.g.seoulbones = { italic_strings = false, transparent_background = true }
+vim.cmd('colorscheme seoulbones')
 
 require 'settings'
 require 'keymaps'

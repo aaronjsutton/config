@@ -41,10 +41,7 @@
               prev.git;
           coder = final.callPackage ./pkgs/coder { };
           coder-until = final.callPackage ./pkgs/coder-until { };
-          nushell =
-            inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.callPackage
-              ./pkgs/nushell
-              { };
+          nushell = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system}.nushell;
         })
       ];
 
