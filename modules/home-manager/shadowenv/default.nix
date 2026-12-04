@@ -25,11 +25,13 @@ in
 
     programs.nushell.extraConfig = lib.mkIf cfg.enableNushellIntegration (
       lib.mkAfter ''
-        use ${
-          pkgs.writeTextDir "shadowenv.nu" (
-            builtins.replaceStrings [ "@shadowenv@" ] [ exe ] (builtins.readFile ./shadowenv.nu)
+        source ${
+          pkgs.writeText "shadowenv.nu" (
+            builtins.replaceStrings [ "@SELF@" ] [ exe ] (
+              builtins.readFile "${cfg.package.src}/sh/shadowenv.nushell.in"
+            )
           )
-        }/shadowenv.nu *
+        }
       ''
     );
   };

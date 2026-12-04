@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 {
@@ -23,7 +24,10 @@
   ];
 
   programs.home-manager.enable = true;
-  programs.shadowenv.enable = true;
+  programs.shadowenv = {
+    enable = true;
+    package = pkgs-unstable.shadowenv;
+  };
 
   home = {
     stateVersion = "25.05";
