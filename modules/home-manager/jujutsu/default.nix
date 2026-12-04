@@ -28,12 +28,7 @@
       ui = {
         conflict-marker-style = "git";
         default-command = [ "log" ];
-        diff-editor = [
-          "nvim"
-          "-c"
-          "DiffEditor $left $right $output"
-        ];
-        diff-formatter = ":git";
+        diff-editor = ":builtin";
         merge-editor = [
           "nvim"
           "-d"
