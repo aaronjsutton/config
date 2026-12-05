@@ -12,4 +12,3 @@ bindkey -M vicmd v edit-command-line
 vz() {
 	fzf -q "${*:-}" --bind 'enter:become(nvim {})'
 }
-

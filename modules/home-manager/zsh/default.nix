@@ -18,10 +18,6 @@
   home.shellAliases = {
     ag = "rg";
     j = "just";
-    la = "eza --all";
-    ll = "eza --long";
-    ls = "eza";
-    lt = "eza --tree";
     top = "btop";
     vi = "nvim";
     vim = "nvim";

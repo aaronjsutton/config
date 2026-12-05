@@ -3,6 +3,6 @@ font-family-bold-italic = "Cartograph CF"
 font-family-italic = "Cartograph CF"
 font-codepoint-map = U+25A0-U+25FF=Menlo
 font-feature = +calt
-font-size = "14"
+font-size = "16"
 font-style = "Regular"
 # vim: set ft=ini:
