@@ -103,8 +103,6 @@
         };
       };
 
-      checks = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] tests;
-
       formatter = builtins.mapAttrs (_: pkgs: pkgs.nixfmt-tree) inputs.nixpkgs.legacyPackages;
     };
 }

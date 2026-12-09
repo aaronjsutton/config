@@ -51,4 +51,4 @@ grep -qxF "$GITHUB_PUBLIC_SSH_KEY" ~/.ssh/known_hosts 2>/dev/null \
 
 # Switch home-manager.
 cd "$(dirname "$0")"
-nix run --inputs-from . nixpkgs-unstable#nh -- home switch . -c kaon
+CONFIG_MACHINE_NAME=kaon nix run --inputs-from . nixpkgs-unstable#just
