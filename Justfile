@@ -25,7 +25,7 @@ boot:
 bootstrap:
   #!/usr/bin/env nix
   #!nix shell nixpkgs#nh --command sh
-  { just_executable() } 
+  {{ just_executable() }}
 
 update:
   {{ nix }} flake update
