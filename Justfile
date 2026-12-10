@@ -1,7 +1,6 @@
 set quiet := true
 set no-exit-message := true
 
-nh  := require('nh')
 nix := require('nix')
 
 machine := env('CONFIG_MACHINE_NAME', `hostname -s`)
@@ -13,14 +12,14 @@ flags := if env('CONFIG_PRIVATE_URL', "") != "" { "--override-input private " + 
 default: switch
 
 build:
-  {{ nh }} {{ flavor }} build .# {{ target }} -- {{ flags }}
+  nh {{ flavor }} build .# {{ target }} -- {{ flags }}
 
 switch:
-  {{ nh }} {{ flavor }} switch .# {{ target }} -- {{ flags }}
+  nh {{ flavor }} switch .# {{ target }} -- {{ flags }}
 
 [linux]
 boot:
-  {{ nh }} os boot .# -H {{ machine }} -- {{ flags }}
+  nh os boot .# -H {{ machine }} -- {{ flags }}
 
 update:
   {{ nix }} flake update
