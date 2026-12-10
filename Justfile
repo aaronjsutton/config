@@ -24,7 +24,7 @@ boot:
 [linux]
 bootstrap:
   #!/usr/bin/env nix
-  #!nix shell nixpkgs#nh --command sh
+  #!nix shell --inputs-from . nixpkgs-unstable#nh --command sh
   {{ just_executable() }}
 
 update:

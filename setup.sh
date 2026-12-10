@@ -49,6 +49,6 @@ GITHUB_PUBLIC_SSH_KEY='github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzr
 grep -qxF "$GITHUB_PUBLIC_SSH_KEY" ~/.ssh/known_hosts 2>/dev/null \
   || echo "$GITHUB_PUBLIC_SSH_KEY" >> ~/.ssh/known_hosts
 
-# Switch home-manager.
+# Bootstrap home-manager.
 cd "$(dirname "$0")"
 CONFIG_MACHINE_NAME=kaon nix run --inputs-from . nixpkgs-unstable#just bootstrap
