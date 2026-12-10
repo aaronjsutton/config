@@ -23,8 +23,8 @@ boot:
 
 [linux]
 bootstrap:
-  #! /usr/bin/env nix
-  #! nix shell nixpkgs#nh --command sh
+  #!/usr/bin/env nix
+  #!nix shell nixpkgs#nh --command sh
   { just_executable() } 
 
 update:
