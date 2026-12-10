@@ -21,6 +21,12 @@ switch:
 boot:
   nh os boot .# -H {{ machine }} -- {{ flags }}
 
+[linux]
+bootstrap:
+  #! /usr/bin/env nix
+  #! nix shell nixpkgs#nh --command sh
+  { just_executable() } 
+
 update:
   {{ nix }} flake update
   {{ if os() == "macos" { just_executable() + " brew" } else { "" } }}
