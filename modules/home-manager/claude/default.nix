@@ -27,7 +27,7 @@ in
       };
     };
 
-    context = ./CLAUDE.md;
+    context = lib.mkDefault ./CLAUDE.md;
     agents = entries ./agents (
       name: lib.nameValuePair (lib.removeSuffix ".md" name) (./agents + "/${name}")
     );
